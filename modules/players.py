@@ -1,5 +1,6 @@
 import bs4
 import discord
+import re
 import requests
 import time
 
@@ -90,7 +91,7 @@ class Player(PlayerBase):
             if len(times) > 4096:
                 return "-# Video links have been omitted due to character limits.\n" + \
                     show_courses(courses, allow_link=False)
-            return times
+            return re.sub(r"\n{2,}", "\n\n", times)
 
         if not any(timesheet.values()):
             d = "Player has no times submitted."
