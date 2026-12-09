@@ -78,8 +78,9 @@ class Player(PlayerBase):
         def show_courses(courses: list[Course], allow_link: bool = True):
             times = ""
             current_cup = ""
+            courses = [g for g in courses if g.id in timesheet]
             if sort == "rank":
-                courses = sorted(courses, key=lambda c: timesheet[c.id].rank if c.id in timesheet else -1)
+                courses = sorted(courses, key=lambda c: timesheet[c.id].rank)
             for en, course in enumerate(courses):
                 if course.cup != current_cup and sort == "cup":
                     current_cup = course.cup
